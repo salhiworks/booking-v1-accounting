@@ -59,7 +59,7 @@ export function Hero() {
                   <div>
                     <dt>Telephone</dt>
                     <dd className="tnum">
-                      <a href={telHref(phone)} className="-my-2.5 inline-flex min-h-[44px] items-center underline-offset-4 hover:underline" aria-label={`Call ${phone}`}>
+                      <a href={telHref(phone)} className="-my-2.5 inline-block py-2.5 underline-offset-4 hover:underline" aria-label={`Call ${phone}`}>
                         {phone}
                       </a>
                     </dd>

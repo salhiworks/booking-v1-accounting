@@ -30,12 +30,13 @@ export function SiteHeader() {
     <header className="sticky top-0 z-30 border-b border-line bg-page">
       {/* The same two columns as the page below: the name and the links, then the amount column with the button. */}
       <div className="sheet sheet-lg">
-        <div className="flex min-h-[64px] items-center justify-between gap-3 py-2 lg:grid lg:min-h-[76px] lg:grid-cols-[minmax(0,1fr)_var(--amount)] lg:gap-0 lg:py-0">
+        <div className="flex min-h-[64px] items-center justify-between gap-3 py-2 lg:grid lg:min-h-[76px] lg:grid-cols-[minmax(0,1fr)_var(--amount)] lg:gap-0">
         <div className="flex min-w-0 items-center justify-between gap-6 lg:pr-6 xl:pr-8">
         {/* The full business name, never cut off: it wraps to a second line on the narrowest phones. */}
         <a href="#top" className="flex min-h-[44px] min-w-0 items-center gap-3">
           <BrandMark className="h-9 w-auto shrink-0 text-primary" />
-          <span className="break-words font-display text-[18px] font-medium leading-[1.15] text-ink lg:text-[20px]">
+          {/* A long name is set smaller, so the header stays a header. */}
+          <span className={`min-w-0 text-pretty break-words font-display font-medium leading-[1.15] text-ink ${name.length > 36 ? 'text-[16px]' : 'text-[18px] lg:text-[20px]'}`}>
             {name || (setup === 'loading' ? '' : SITE.fallbackName)}
           </span>
         </a>

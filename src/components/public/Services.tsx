@@ -25,7 +25,7 @@ export function Services() {
           <h2 id="services-title" className="h-section">
             Services and fees
           </h2>
-          <p className="mt-5 max-w-[36rem] text-pretty text-ink-muted">One line for each meeting: what it covers, how long it takes and what it costs.</p>
+          <p className="mt-5 max-w-[42rem] text-pretty text-ink-muted">One line for each meeting: what it covers, how long it takes and what it costs.</p>
         </div>
 
         {loading ? (
@@ -77,7 +77,7 @@ export function Services() {
                       <span className="statement-name">
                         <ServiceName name={s.name} />
                       </span>
-                      {s.description && <span className="mt-1.5 block max-w-[37rem] break-words text-pretty text-[16px] leading-[1.55] text-ink-muted">{s.description}</span>}
+                      {s.description && <span className="mt-1.5 block max-w-[43rem] break-words text-pretty text-[16px] leading-[1.55] text-ink-muted">{s.description}</span>}
                       <span className="tnum mt-2 block text-[15px] text-ink md:hidden">{s.duration_minutes} minutes</span>
                     </th>
                     <td className="tnum hidden py-7 pr-6 text-right text-[20px] leading-[1.4] text-ink md:table-cell lg:pr-8">{s.duration_minutes}</td>

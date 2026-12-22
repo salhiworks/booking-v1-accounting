@@ -33,7 +33,8 @@ export const images = {
   },
   /** Beside the opening hours. */
   office: {
-    src: asset('/images/window-desk.webp'),
+    src: asset('/images/window-desk-900.webp'),
+    srcSet: `${asset('/images/window-desk-900.webp')} 900w, ${asset('/images/window-desk-1300.webp')} 1300w`,
     width: 900,
     height: 1337,
     alt: 'A clipboard and a pen on a wooden desk by a bright window, with a plant beside the glass',

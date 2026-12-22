@@ -19,6 +19,8 @@ export function Location() {
           <div className="week-photo-box">
             <img
               src={images.office.src}
+              srcSet={images.office.srcSet}
+              sizes="(min-width: 1024px) 480px, 100vw"
               width={images.office.width}
               height={images.office.height}
               alt={images.office.alt}
@@ -41,7 +43,7 @@ export function Location() {
                 <caption className="sr-only">Opening hours, Monday to Sunday, in the business’s local time</caption>
                 <colgroup>
                   <col />
-                  <col className="w-[10.75rem] md:w-[var(--amount)]" />
+                  <col className="w-[10.5rem] md:w-[var(--amount)]" />
                 </colgroup>
                 <tbody>
                   {days.map((d) => (
@@ -83,7 +85,7 @@ export function Location() {
                   <div>
                     <dt>Telephone</dt>
                     <dd>
-                      <a href={telHref(phone)} className="tnum -my-2.5 inline-flex min-h-[44px] items-center underline-offset-4 hover:underline" aria-label={`Call ${phone}`}>
+                      <a href={telHref(phone)} className="tnum -my-2.5 inline-block py-2.5 underline-offset-4 hover:underline" aria-label={`Call ${phone}`}>
                         {phone}
                       </a>
                     </dd>
@@ -93,7 +95,7 @@ export function Location() {
                   <div>
                     <dt>Email</dt>
                     <dd>
-                      <a href={`mailto:${email}`} className="-my-2.5 inline-flex min-h-[44px] items-center underline-offset-4 hover:underline">
+                      <a href={`mailto:${email}`} className="-my-2.5 inline-block py-2.5 underline-offset-4 hover:underline">
                         <EmailText email={email} />
                       </a>
                     </dd>

@@ -27,7 +27,7 @@ export function BeforeYouCome() {
             <h2 id="before-title" className="h-section">
               What to bring
             </h2>
-            <p className="mt-5 max-w-[36rem] text-pretty text-ink-muted">Bring what you have from this list. If something is missing, say so at the meeting.</p>
+            <p className="mt-5 max-w-[42rem] text-pretty text-ink-muted">Bring what you have from this list. If something is missing, say so at the meeting.</p>
           </div>
           <div className="mt-10 md:col-start-1 md:pr-8 lg:mt-14 xl:pr-10">
             <ul className="cover-sheet">
