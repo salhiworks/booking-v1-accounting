@@ -34,7 +34,7 @@ export function SiteHeader() {
         <div className="flex min-w-0 items-center justify-between gap-6 lg:pr-6 xl:pr-8">
         {/* The full business name, never cut off: it wraps to a second line on the narrowest phones. */}
         <a href="#top" className="flex min-h-[44px] min-w-0 items-center gap-3">
-          <BrandMark className="h-8 w-8 shrink-0 text-primary lg:h-9 lg:w-9" />
+          <BrandMark className="h-9 w-auto shrink-0 text-primary" />
           <span className="break-words font-display text-[18px] font-medium leading-[1.15] text-ink lg:text-[20px]">
             {name || (setup === 'loading' ? '' : SITE.fallbackName)}
           </span>

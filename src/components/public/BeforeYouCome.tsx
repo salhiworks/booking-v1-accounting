@@ -8,35 +8,44 @@ const ITEMS = [
   { title: 'Your questions', body: 'Write them down as you think of them, so none is forgotten.' },
 ]
 
+/** A printed box, ticked by hand: the stroke starts inside and runs past the corner. */
+function TickedBox() {
+  return (
+    <svg viewBox="0 0 30 30" className="-mr-1 -mt-1 h-[30px] w-[30px] shrink-0" aria-hidden="true" focusable="false">
+      <rect x="1" y="7" width="20" height="20" fill="none" stroke="rgb(var(--control))" strokeWidth="1.5" />
+      <path d="M5.5 16.5c2 1.6 3.6 3.6 4.9 6.2C14.2 14.5 19.5 7.8 27.5 2.5" fill="none" stroke="rgb(var(--primary))" strokeWidth="2.75" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
 export function BeforeYouCome() {
   return (
     <section id="before" aria-labelledby="before-title" className="scroll-mt-[64px] border-y border-line bg-band lg:scroll-mt-[76px]">
-      <div className="sheet sheet-md">
+      <div className="sheet sheet-md py-16 sm:py-20 lg:py-28">
         <div className="sheet-row">
-          <div className="py-16 sm:py-20 md:pr-8 lg:py-28 xl:pr-10">
+          <div className="md:pr-8 xl:pr-10">
             <h2 id="before-title" className="h-section">
               What to bring
             </h2>
-            <p className="mt-4 max-w-[34rem] text-ink-muted">Bring what you have from this list. If something is missing, say so at the meeting.</p>
+            <p className="mt-5 max-w-[36rem] text-pretty text-ink-muted">Bring what you have from this list. If something is missing, say so at the meeting.</p>
+          </div>
+          <div className="mt-10 md:col-start-1 md:pr-8 lg:mt-14 xl:pr-10">
             <ul className="cover-sheet">
               {ITEMS.map((i) => (
                 <li key={i.title}>
-                  <svg viewBox="0 0 24 24" className="mt-0.5 h-6 w-6 shrink-0 text-primary" aria-hidden="true" focusable="false">
-                    <rect x="1" y="1" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.5" />
-                    <path d="M6 12.5l4.2 4.2L18.5 7" fill="none" stroke="currentColor" strokeWidth="2.25" />
-                  </svg>
+                  <TickedBox />
                   <div className="min-w-0">
                     <h3 className="text-[19px] font-medium leading-[1.3] lg:text-[21px]">{i.title}</h3>
-                    <p className="mt-1 text-[16px] leading-[1.5] text-ink-muted">{i.body}</p>
+                    <p className="mt-1 text-pretty text-[16px] leading-[1.5] text-ink-muted">{i.body}</p>
                   </div>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="sheet-amount pb-16 md:self-end md:pb-20 lg:pb-28">
-            <div className="border-t border-ink pt-4">
-              <h3 className="text-[19px] font-medium">Keep these off the form</h3>
-              <p className="mt-2 text-[16px] leading-[1.55] text-ink-muted">
+          <div className="sheet-amount mt-10 md:col-start-2 lg:mt-14">
+            <div className="border-t-2 border-ink pt-4">
+              <h3 className="text-balance text-[19px] font-medium leading-[1.25]">Keep these off the form</h3>
+              <p className="mt-2 text-pretty text-[16px] leading-[1.55] text-ink-muted">
                 Please don’t send Social Security numbers, account numbers or tax documents through this website. Bring them to the meeting.
               </p>
             </div>

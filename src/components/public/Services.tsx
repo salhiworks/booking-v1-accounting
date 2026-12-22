@@ -20,12 +20,12 @@ export function Services() {
 
   return (
     <section id="services" aria-labelledby="services-title" className="scroll-mt-[64px] lg:scroll-mt-[76px]">
-      <div className={`sheet py-16 sm:py-20 lg:py-28 ${!loading && services.length === 0 ? 'sheet-md' : ''}`}>
-        <div className="pr-[calc(var(--amount)+1rem)] md:pr-[calc(var(--amount)+2rem)]">
+      <div className="sheet sheet-md py-16 sm:py-20 lg:py-28">
+        <div className="md:pr-[calc(var(--amount)+2rem)]">
           <h2 id="services-title" className="h-section">
             Services and fees
           </h2>
-          <p className="mt-4 max-w-[34rem] text-ink-muted">One line for each meeting: what it covers, how long it takes and what it costs.</p>
+          <p className="mt-5 max-w-[36rem] text-pretty text-ink-muted">One line for each meeting: what it covers, how long it takes and what it costs.</p>
         </div>
 
         {loading ? (
@@ -51,7 +51,8 @@ export function Services() {
           </div>
         ) : (
           <>
-            <table className="statement mt-10 lg:mt-14">
+            <div className="statement-sheet mt-10 lg:mt-14">
+            <table className="statement">
               <caption className="sr-only">Services, with the length and the fee of each meeting</caption>
               <colgroup>
                 <col />
@@ -76,7 +77,7 @@ export function Services() {
                       <span className="statement-name">
                         <ServiceName name={s.name} />
                       </span>
-                      {s.description && <span className="mt-1.5 block max-w-[35rem] break-words text-[16px] leading-[1.55] text-ink-muted">{s.description}</span>}
+                      {s.description && <span className="mt-1.5 block max-w-[37rem] break-words text-pretty text-[16px] leading-[1.55] text-ink-muted">{s.description}</span>}
                       <span className="tnum mt-2 block text-[15px] text-ink md:hidden">{s.duration_minutes} minutes</span>
                     </th>
                     <td className="tnum hidden py-7 pr-6 text-right text-[20px] leading-[1.4] text-ink md:table-cell lg:pr-8">{s.duration_minutes}</td>
@@ -93,8 +94,9 @@ export function Services() {
               </tbody>
             </table>
             <div className="double-rule" aria-hidden="true" />
+            </div>
             {services.length > 1 && services[0].name === START_HERE && (
-              <p className="mt-6 pr-[calc(var(--amount)+1rem)] text-ink-muted md:pr-[calc(var(--amount)+2rem)]">
+              <p className="mt-6 text-pretty text-ink-muted md:pr-[calc(var(--amount)+2rem)]">
                 Not sure which line is yours? Start with the {START_HERE}.
               </p>
             )}

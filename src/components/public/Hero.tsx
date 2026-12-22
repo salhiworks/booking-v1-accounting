@@ -25,9 +25,9 @@ export function Hero() {
         <div className="hero-grid">
           <div className="pb-9 pt-10 [grid-area:text] md:pb-14 md:pr-8 md:pt-16 lg:pb-16 lg:pt-20">
             <h1 id="hero-title" className="hero-title">
-              Tax returns and bookkeeping, <span className="min-[360px]:whitespace-nowrap">by appointment.</span>
+              Tax returns and bookkeeping, <span className="whitespace-nowrap">by appointment.</span>
             </h1>
-            <p className="mt-6 max-w-[33rem] text-[17px] text-ink-muted lg:mt-7 lg:text-[19px]">
+            <p className="mt-6 max-w-[33rem] text-pretty text-[17px] text-ink-muted lg:mt-8 lg:text-[19px]">
               Every meeting is listed with its length and its fee. Choose one, ask for a time, and bring your papers with you.
             </p>
             <a

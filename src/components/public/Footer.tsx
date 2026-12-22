@@ -4,6 +4,7 @@ import { useWeek } from '@/hooks/useWeek'
 import { mapsHref, telHref } from '@/lib/links'
 import { SITE } from '@/config'
 import { BrandMark } from './BrandMark'
+import { EmailText } from './EmailText'
 
 /** The end of the account: the amount column stops at a double rule, then the small print. */
 export function Footer() {
@@ -14,7 +15,7 @@ export function Footer() {
       <div className="sheet sheet-md">
         <div className="sheet-row">
           <div className="pt-14 md:pb-16 md:pr-8 lg:pt-20">
-            <BrandMark className="h-11 w-11 text-primary" />
+            <BrandMark className="h-12 w-auto text-primary" />
             <p className="mt-5 max-w-[30rem] break-words font-display text-[28px] font-medium leading-[1.15] lg:text-[34px]">{name || SITE.fallbackName}</p>
             {address && (
               <a href={mapsHref(address)} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-[44px] items-center break-words text-ink-muted underline-offset-4 hover:text-ink hover:underline">
@@ -33,13 +34,13 @@ export function Footer() {
             )}
             {email && (
               <a href={`mailto:${email}`} className="flex min-h-[44px] items-center text-[16px] underline-offset-4 [overflow-wrap:anywhere] hover:underline">
-                {email}
+                <EmailText email={email} />
               </a>
             )}
             {groups.length > 0 && (
-              <ul className="mt-3 space-y-2.5 text-[16px]">
+              <ul className="mt-3 space-y-2 text-[16px] md:space-y-3">
                 {groups.map((g) => (
-                  <li key={g.label}>
+                  <li key={g.label} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 md:block">
                     <span className="block text-ink-muted">{g.label}</span>
                     <span className="tnum block">{g.hours}</span>
                   </li>

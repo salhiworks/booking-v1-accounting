@@ -66,7 +66,7 @@ export function DayStrip({
         ref={scroller}
         role="group"
         aria-labelledby="day-strip-label"
-        className="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-2 pt-1 [scrollbar-width:thin]"
+        className="-mx-1 flex snap-x scroll-px-1 gap-2 overflow-x-auto px-1 pb-2 pt-1 [scrollbar-width:thin]"
       >
         {days.map(({ day, key, free }) => {
           const on = key === selected
@@ -84,7 +84,7 @@ export function DayStrip({
             >
               <span className={`caps ${on ? 'text-ink' : none ? '' : 'text-ink-muted'}`}>{wk.format(day)}</span>
               <span className="tnum text-[22px] leading-tight">{day.getDate()}</span>
-              <span className={`text-[12px] ${on ? 'text-ink' : none ? '' : 'text-ink-muted'}`}>{none ? 'Full' : mo.format(day)}</span>
+              <span className={`text-[13px] ${on ? 'text-ink' : none ? '' : 'text-ink-muted'}`}>{none ? 'Full' : mo.format(day)}</span>
             </button>
           )
         })}

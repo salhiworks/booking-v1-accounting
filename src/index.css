@@ -112,15 +112,22 @@ html.dash {
   /* The line under a final figure: one double rule, drawn in the pen's green. */
   .double-rule { height: 5px; border: solid rgb(var(--primary)); border-width: 1.5px 0; }
 
-  .h-section { @apply text-[34px] font-medium leading-[1.08] sm:text-[44px] lg:text-[52px]; letter-spacing: -0.012em; }
+  .h-section { @apply text-[32px] font-medium leading-[1.08] sm:text-[44px] lg:text-[52px]; letter-spacing: -0.012em; }
 
   /* Entries: a label, then its figure. On phones the figure stands behind its own double rule. */
   .entries > div { @apply grid grid-cols-[6.5rem_minmax(0,1fr)] border-t border-line md:block md:py-4; }
   .entries > div:last-child { @apply border-b; }
   .entries dt { @apply py-3 text-[15px] text-ink-muted md:py-0; }
   .entries dd { @apply relative py-3 pl-5 text-[17px] font-semibold text-ink md:mt-0.5 md:py-0 md:pl-0; }
+  /* The same entries beside the week: the label in the text column, the figure in the amount column. */
+  .entries-wide { @apply mt-10; }
+  .entries-wide > div { @apply md:grid md:grid-cols-[minmax(0,1fr)_var(--amount)] md:py-0; }
+  .entries-wide dt { @apply md:py-3.5 md:text-[17px]; }
+  .entries-wide dd { @apply font-normal md:mt-0 md:py-3.5 md:pl-6 xl:pl-8; }
+
+  /* On phones the page is one column, so each table draws the double rule beside its own figures. */
   @media (max-width: 767.98px) {
-    .entries dd::before {
+    .entries dd::before, .week td::before, .statement-sheet::before {
       content: '';
       position: absolute;
       top: 0;
@@ -129,25 +136,28 @@ html.dash {
       width: 4px;
       border: solid rgb(var(--rule));
       border-width: 0 1px;
+      pointer-events: none;
     }
+    .statement-sheet::before { left: auto; right: var(--amount); }
   }
 
   /* The first screen: words, then the photo, then the entries on phones; two columns from tablets up. */
   .hero-grid { @apply grid grid-cols-1; grid-template-areas: 'text' 'photo' 'amount'; }
-  .hero-title { @apply text-[38px] font-medium leading-[1.06] min-[380px]:text-[41px] sm:text-[54px] lg:text-[68px] xl:text-[84px]; letter-spacing: -0.022em; }
+  .hero-title { @apply text-[35px] font-medium leading-[1.06] min-[360px]:text-[40px] min-[380px]:text-[41px] sm:text-[54px] lg:text-[68px] xl:text-[84px]; letter-spacing: -0.022em; }
   @media (min-width: 768px) {
     .hero-grid { grid-template-columns: minmax(0, 1fr) var(--amount); grid-template-areas: 'text amount' 'photo photo'; }
   }
 
   /* The statement of account. */
   .statement { @apply w-full table-fixed border-collapse text-left; }
-  .statement th, .statement td { @apply font-normal; }
+  .statement-sheet { @apply relative; }
+  :where(.statement, .week) :where(th, td) { padding: 0; font-weight: 400; }
   .statement thead th { @apply pb-3 text-[15px] font-semibold text-ink-muted; }
   .statement tbody tr { @apply border-t border-line align-top; }
   .statement tbody tr:first-child { @apply border-ink; }
   .statement-name { @apply block break-words font-display text-[20px] font-medium leading-[1.22] text-ink md:text-[23px]; }
-  .statement-fee { @apply tnum block whitespace-nowrap text-right text-[17px] font-semibold leading-[1.45] text-ink md:text-[20px] md:leading-[1.4]; }
-  .statement-book { @apply btn min-h-[44px] w-full border border-control bg-transparent px-3 text-link hover:border-primary hover:bg-primary hover:text-on-primary md:w-auto md:min-w-[84px]; }
+  .statement-fee { @apply tnum block whitespace-nowrap text-right text-[17px] font-semibold leading-[1.45] text-ink md:text-[18px] md:leading-[1.55] lg:text-[20px] lg:leading-[1.4]; }
+  .statement-book { @apply btn min-h-[44px] w-full border border-control bg-transparent px-3 text-link hover:border-primary hover:bg-primary hover:text-on-primary md:w-auto md:min-w-[76px] lg:min-w-[84px]; }
   .caps { @apply text-[13px] font-semibold; }
 
   .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 px-5 font-sans text-[15px] font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60; }
@@ -176,38 +186,42 @@ html.dash {
 
   /* The week: photo on the left, the days beside the double rule, the hours behind it. */
   .week-grid { @apply grid grid-cols-1 gap-y-10 lg:grid-cols-[minmax(0,1fr)_calc(21rem+var(--amount))] lg:gap-x-12; }
-  .week-photo { @apply h-[260px] w-full object-cover sm:h-[340px] lg:h-full lg:max-h-[680px]; object-position: 50% 78%; }
+  .week-photo { @apply relative z-[1] h-[260px] w-full object-cover sm:h-[380px] lg:h-full; object-position: 50% 80%; }
+  @media (min-width: 1024px) {
+    /* The photo follows the height of the week beside it, never the other way round. */
+    .week-photo-box { @apply relative; }
+    .week-photo { @apply absolute inset-0; }
+  }
   .week { @apply w-full table-fixed border-collapse text-left; }
   .week tr { @apply border-t border-line; }
   .week tr:first-child { @apply border-ink; }
   .week tr:last-child { @apply border-b; }
-  .week th { @apply py-3 pr-4 text-[17px] font-normal; }
-  .week td { @apply w-[10.75rem] py-3 pl-5 text-[16px] md:w-[var(--amount)] md:pl-6 md:text-[17px] xl:pl-8; }
-  .week .is-today { @apply bg-primary-tint font-semibold; }
-  .week .is-today th { @apply pl-3 font-semibold; }
-  .week-contact { @apply mt-8; }
-  .week-contact > div { @apply grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 py-2; }
-  .week-contact dt { @apply text-ink-muted; }
+  .week th { @apply py-3.5 pr-4 align-top text-[17px] leading-[1.5]; }
+  .week td { @apply relative py-3.5 pl-5 align-top text-[16px] leading-[1.6] md:pl-6 md:text-[17px] md:leading-[1.5] xl:pl-8; }
+  .week .is-today { @apply bg-primary-tint; }
+  .week .is-today > * { @apply font-semibold; }
+  .week .is-today th { @apply pl-3; }
 
   /* The booking flow: the same ruled paper. The summary stands in the amount column. */
   .bk-section { @apply border-t border-line bg-band; }
   .bk-pad { @apply py-16 sm:py-20 lg:py-24; }
   .bk-title { @apply h-section; }
-  .bk-intro { @apply mt-4 text-[17px] text-ink-muted; }
-  .bk-grid { @apply mt-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_var(--amount)] lg:items-start; }
+  .bk-intro { @apply mt-5 text-pretty text-[17px] text-ink-muted; }
+  .bk-grid { @apply mt-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_var(--amount)] lg:mt-14 lg:items-start; }
   .bk-card { @apply border border-line bg-paper p-5 sm:p-8 lg:mr-8 xl:mr-10; border-top: 2px solid rgb(var(--ink)); }
   .bk-aside { @apply hidden lg:block lg:pl-6 xl:pl-8; }
+  .bk-aside p { @apply px-0; }
   .bk-steps { @apply -mt-2 mb-7 grid grid-cols-3 border-b border-line sm:-mt-4 sm:mb-9; }
   .bk-step.is-current { box-shadow: inset 0 -3px 0 rgb(var(--focus)); }
-  .bk-step-in { @apply flex min-h-[56px] flex-col items-start justify-center gap-1 px-1 py-2 sm:min-h-[56px] sm:flex-row sm:items-center sm:justify-start sm:gap-2.5; }
+  .bk-step-in { @apply flex min-h-[56px] flex-col items-start justify-center gap-1 px-1 py-2 sm:min-h-[56px] sm:flex-row sm:items-center sm:justify-start sm:gap-2.5; padding-left: 0; }
   .bk-step-no { @apply flex h-7 w-7 shrink-0 items-center justify-center border border-line bg-paper text-[14px] text-ink-muted; }
   .bk-step.is-current .bk-step-no { @apply border-primary bg-primary text-on-primary; }
   .bk-step-no.is-done { @apply border-primary-tint bg-primary-tint text-primary-dark; }
-  .bk-step-title { @apply text-[25px] font-medium sm:text-[30px]; }
+  .bk-step-title { @apply pb-1 text-[25px] font-medium sm:text-[30px]; }
   /* Appointments as ruled lines, like the statement: number, name, then minutes and fee. */
   .bk-choices { @apply mt-6 border-t border-ink; }
   .bk-choice { @apply grid min-h-[72px] w-full grid-cols-[1.75rem_minmax(0,1fr)_auto] items-center gap-3 border-b border-line bg-paper px-2 py-4 text-left transition-colors duration-150 hover:bg-primary-tint sm:px-3; }
-  .bk-choice > :first-child { @apply self-start; }
+  .bk-choice > :first-child { @apply self-start sm:self-center sm:pt-0; }
   .bk-choice > :nth-child(2) { @apply sm:flex sm:items-baseline sm:justify-between sm:gap-6; }
   .bk-choice > :nth-child(2) > :last-child { @apply sm:mt-0 sm:shrink-0 sm:text-right sm:text-[15px]; }
   .bk-radio { @apply flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-control bg-paper; }

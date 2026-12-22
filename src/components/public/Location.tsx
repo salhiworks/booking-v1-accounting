@@ -3,6 +3,7 @@ import { useWeek } from '@/hooks/useWeek'
 import { images } from '@/data/images'
 import { mapsHref, telHref } from '@/lib/links'
 import { formatDateKey } from '@/lib/time'
+import { EmailText } from './EmailText'
 
 /** The week as a ledger: the day in the text column, its hours in the amount column. All from the dashboard. */
 export function Location() {
@@ -15,14 +16,16 @@ export function Location() {
           Hours and location
         </h2>
         <div className="week-grid mt-10 lg:mt-14">
-          <img
-            src={images.office.src}
-            width={images.office.width}
-            height={images.office.height}
-            alt={images.office.alt}
-            loading="lazy"
-            className="week-photo"
-          />
+          <div className="week-photo-box">
+            <img
+              src={images.office.src}
+              width={images.office.width}
+              height={images.office.height}
+              alt={images.office.alt}
+              loading="lazy"
+              className="week-photo"
+            />
+          </div>
 
           <div className="week-hours">
             {loading ? (
@@ -36,6 +39,10 @@ export function Location() {
             ) : (
               <table className="week">
                 <caption className="sr-only">Opening hours, Monday to Sunday, in the business’s local time</caption>
+                <colgroup>
+                  <col />
+                  <col className="w-[10.75rem] md:w-[var(--amount)]" />
+                </colgroup>
                 <tbody>
                   {days.map((d) => (
                     <tr key={d.dow} className={d.isToday ? 'is-today' : ''}>
@@ -60,13 +67,13 @@ export function Location() {
             )}
 
             {!loading && (address || phone || email) && (
-              <dl className="week-contact">
+              <dl className="entries entries-wide">
                 {address && (
                   <div>
                     <dt>Office</dt>
                     <dd>
-                      <p className="break-words">{address}</p>
-                      <a href={mapsHref(address)} target="_blank" rel="noreferrer" className="link inline-flex min-h-[44px] items-center">
+                      <span className="block break-words">{address}</span>
+                      <a href={mapsHref(address)} target="_blank" rel="noreferrer" className="link -mb-2 inline-flex min-h-[44px] items-center text-[16px]">
                         Get directions<span className="sr-only"> (opens Google Maps in a new tab)</span>
                       </a>
                     </dd>
@@ -76,7 +83,7 @@ export function Location() {
                   <div>
                     <dt>Telephone</dt>
                     <dd>
-                      <a href={telHref(phone)} className="tnum -my-2 inline-flex min-h-[44px] items-center underline-offset-4 hover:underline" aria-label={`Call ${phone}`}>
+                      <a href={telHref(phone)} className="tnum -my-2.5 inline-flex min-h-[44px] items-center underline-offset-4 hover:underline" aria-label={`Call ${phone}`}>
                         {phone}
                       </a>
                     </dd>
@@ -86,8 +93,8 @@ export function Location() {
                   <div>
                     <dt>Email</dt>
                     <dd>
-                      <a href={`mailto:${email}`} className="-my-2 inline-flex min-h-[44px] items-center underline-offset-4 [overflow-wrap:anywhere] hover:underline">
-                        {email}
+                      <a href={`mailto:${email}`} className="-my-2.5 inline-flex min-h-[44px] items-center underline-offset-4 hover:underline">
+                        <EmailText email={email} />
                       </a>
                     </dd>
                   </div>
