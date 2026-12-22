@@ -1,0 +1,233 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Colour tokens, as RGB numbers so Tailwind can add opacity. */
+:root {
+  --page: 252 252 250; /* #FCFCFA */
+  --paper: 255 255 255; /* #FFFFFF */
+  --band: 241 244 238; /* #F1F4EE */
+  --ink: 26 33 28; /* #1A211C */
+  --ink-muted: 89 99 91; /* #59635B */
+  --ink-soft: 105 115 107; /* #69736B */
+  --primary: 15 106 76; /* #0F6A4C */
+  --primary-dark: 11 82 58; /* #0B523A */
+  --primary-tint: 227 240 233; /* #E3F0E9 */
+  --on-primary: 255 255 255; /* #FFFFFF */
+  --link: 15 106 76; /* #0F6A4C */
+  --focus: 15 106 76; /* #0F6A4C */
+  --line: 203 213 204; /* #CBD5CC */
+  --control: 124 136 127; /* #7C887F */
+  --rule: 126 166 146; /* #7EA692, the double rule of the amount column (public site only) */
+}
+html.dash {
+  --page: 252 252 250; /* #FCFCFA */
+  --paper: 255 255 255; /* #FFFFFF */
+  --band: 241 244 238; /* #F1F4EE */
+  --ink: 26 33 28; /* #1A211C */
+  --ink-muted: 89 99 91; /* #59635B */
+  --ink-soft: 105 115 107; /* #69736B */
+  --primary: 15 106 76; /* #0F6A4C */
+  --primary-dark: 11 82 58; /* #0B523A */
+  --primary-tint: 227 240 233; /* #E3F0E9 */
+  --on-primary: 255 255 255; /* #FFFFFF */
+  --link: 15 106 76; /* #0F6A4C */
+  --focus: 15 106 76; /* #0F6A4C */
+  --line: 203 213 204; /* #CBD5CC */
+  --control: 124 136 127; /* #7C887F */
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-ink;
+    line-height: 1.12;
+  }
+  /* One clear focus style everywhere, never removed without a replacement. */
+  :focus-visible {
+    outline: 3px solid rgb(var(--focus));
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: rgb(var(--primary-tint));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8; }
+
+  /*
+   * The account sheet. Every section sits on the same two columns: the text, then the amount column
+   * behind a thin double rule. Each section draws its own piece of the rule, so it runs down the page.
+   */
+  .sheet { @apply wrap relative; --amount: 6.75rem; --gutter: 1rem; }
+  .sheet::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: calc(var(--gutter) + var(--amount));
+    width: 4px;
+    border: solid rgb(var(--rule));
+    border-width: 0 1px;
+    pointer-events: none;
+  }
+  .sheet-row { @apply grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_var(--amount)]; }
+  .sheet-amount { @apply md:pl-6 xl:pl-8; }
+  @media (max-width: 767.98px) {
+    .sheet-md::before { display: none; }
+  }
+  @media (max-width: 1023.98px) {
+    .sheet-lg::before { display: none; }
+  }
+  @media (min-width: 640px) {
+    .sheet { --gutter: 1.5rem; }
+  }
+  @media (min-width: 768px) {
+    .sheet { --amount: 13.25rem; }
+  }
+  @media (min-width: 1024px) {
+    .sheet { --gutter: 2rem; --amount: 15.5rem; }
+  }
+  @media (min-width: 1280px) {
+    .sheet { --amount: 18rem; }
+  }
+
+  /* The line under a final figure: one double rule, drawn in the pen's green. */
+  .double-rule { height: 5px; border: solid rgb(var(--primary)); border-width: 1.5px 0; }
+
+  .h-section { @apply text-[34px] font-medium leading-[1.08] sm:text-[44px] lg:text-[52px]; letter-spacing: -0.012em; }
+
+  /* Entries: a label, then its figure. On phones the figure stands behind its own double rule. */
+  .entries > div { @apply grid grid-cols-[6.5rem_minmax(0,1fr)] border-t border-line md:block md:py-4; }
+  .entries > div:last-child { @apply border-b; }
+  .entries dt { @apply py-3 text-[15px] text-ink-muted md:py-0; }
+  .entries dd { @apply relative py-3 pl-5 text-[17px] font-semibold text-ink md:mt-0.5 md:py-0 md:pl-0; }
+  @media (max-width: 767.98px) {
+    .entries dd::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 4px;
+      border: solid rgb(var(--rule));
+      border-width: 0 1px;
+    }
+  }
+
+  /* The first screen: words, then the photo, then the entries on phones; two columns from tablets up. */
+  .hero-grid { @apply grid grid-cols-1; grid-template-areas: 'text' 'photo' 'amount'; }
+  .hero-title { @apply text-[38px] font-medium leading-[1.06] min-[380px]:text-[41px] sm:text-[54px] lg:text-[68px] xl:text-[84px]; letter-spacing: -0.022em; }
+  @media (min-width: 768px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr) var(--amount); grid-template-areas: 'text amount' 'photo photo'; }
+  }
+
+  /* The statement of account. */
+  .statement { @apply w-full table-fixed border-collapse text-left; }
+  .statement th, .statement td { @apply font-normal; }
+  .statement thead th { @apply pb-3 text-[15px] font-semibold text-ink-muted; }
+  .statement tbody tr { @apply border-t border-line align-top; }
+  .statement tbody tr:first-child { @apply border-ink; }
+  .statement-name { @apply block break-words font-display text-[20px] font-medium leading-[1.22] text-ink md:text-[23px]; }
+  .statement-fee { @apply tnum block whitespace-nowrap text-right text-[17px] font-semibold leading-[1.45] text-ink md:text-[20px] md:leading-[1.4]; }
+  .statement-book { @apply btn min-h-[44px] w-full border border-control bg-transparent px-3 text-link hover:border-primary hover:bg-primary hover:text-on-primary md:w-auto md:min-w-[84px]; }
+  .caps { @apply text-[13px] font-semibold; }
+
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 px-5 font-sans text-[15px] font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary { @apply btn bg-primary text-on-primary hover:bg-primary-dark; }
+  .btn-secondary { @apply btn border border-control bg-paper text-ink hover:border-ink; }
+  .btn-quiet { @apply btn px-3 text-link hover:bg-primary-tint; }
+  .btn-danger { @apply btn bg-danger text-white hover:bg-[#8a1f1f]; }
+  .link { @apply font-semibold text-link underline decoration-primary underline-offset-4; }
+
+  .field-label { @apply mb-1.5 block text-[15px] font-semibold text-ink; }
+  .field-hint { @apply mt-1.5 text-[14px] leading-snug text-ink-muted; }
+  .field-error { @apply mt-1.5 text-[14px] font-semibold leading-snug text-danger; }
+  .input { @apply block min-h-[44px] w-full scroll-mb-4 scroll-mt-[6.75rem] border border-control bg-paper px-3.5 py-2.5 text-[16px] text-ink placeholder:text-ink-soft transition-colors focus:border-focus focus-visible:outline-offset-0; }
+  .input[aria-invalid='true'] { @apply border-danger; }
+
+  .panel { @apply border border-line bg-paper; }
+  .skeleton { @apply animate-pulse bg-band; }
+
+  /* "What to bring", ruled like a cover sheet. */
+  .cover-sheet { @apply mt-10 grid grid-cols-1 border border-line bg-paper xl:grid-cols-2; border-top: 2px solid rgb(var(--ink)); }
+  .cover-sheet > li { @apply flex gap-4 border-b border-line p-5 last:border-b-0 sm:px-6 sm:py-6; }
+  @media (min-width: 1280px) {
+    .cover-sheet > li:nth-child(odd) { @apply border-r; }
+    .cover-sheet > li:nth-last-child(2):nth-child(odd) { @apply border-b-0; }
+  }
+
+  /* The week: photo on the left, the days beside the double rule, the hours behind it. */
+  .week-grid { @apply grid grid-cols-1 gap-y-10 lg:grid-cols-[minmax(0,1fr)_calc(21rem+var(--amount))] lg:gap-x-12; }
+  .week-photo { @apply h-[260px] w-full object-cover sm:h-[340px] lg:h-full lg:max-h-[680px]; object-position: 50% 78%; }
+  .week { @apply w-full table-fixed border-collapse text-left; }
+  .week tr { @apply border-t border-line; }
+  .week tr:first-child { @apply border-ink; }
+  .week tr:last-child { @apply border-b; }
+  .week th { @apply py-3 pr-4 text-[17px] font-normal; }
+  .week td { @apply w-[10.75rem] py-3 pl-5 text-[16px] md:w-[var(--amount)] md:pl-6 md:text-[17px] xl:pl-8; }
+  .week .is-today { @apply bg-primary-tint font-semibold; }
+  .week .is-today th { @apply pl-3 font-semibold; }
+  .week-contact { @apply mt-8; }
+  .week-contact > div { @apply grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 py-2; }
+  .week-contact dt { @apply text-ink-muted; }
+
+  /* The booking flow: the same ruled paper. The summary stands in the amount column. */
+  .bk-section { @apply border-t border-line bg-band; }
+  .bk-pad { @apply py-16 sm:py-20 lg:py-24; }
+  .bk-title { @apply h-section; }
+  .bk-intro { @apply mt-4 text-[17px] text-ink-muted; }
+  .bk-grid { @apply mt-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_var(--amount)] lg:items-start; }
+  .bk-card { @apply border border-line bg-paper p-5 sm:p-8 lg:mr-8 xl:mr-10; border-top: 2px solid rgb(var(--ink)); }
+  .bk-aside { @apply hidden lg:block lg:pl-6 xl:pl-8; }
+  .bk-steps { @apply -mt-2 mb-7 grid grid-cols-3 border-b border-line sm:-mt-4 sm:mb-9; }
+  .bk-step.is-current { box-shadow: inset 0 -3px 0 rgb(var(--focus)); }
+  .bk-step-in { @apply flex min-h-[56px] flex-col items-start justify-center gap-1 px-1 py-2 sm:min-h-[56px] sm:flex-row sm:items-center sm:justify-start sm:gap-2.5; }
+  .bk-step-no { @apply flex h-7 w-7 shrink-0 items-center justify-center border border-line bg-paper text-[14px] text-ink-muted; }
+  .bk-step.is-current .bk-step-no { @apply border-primary bg-primary text-on-primary; }
+  .bk-step-no.is-done { @apply border-primary-tint bg-primary-tint text-primary-dark; }
+  .bk-step-title { @apply text-[25px] font-medium sm:text-[30px]; }
+  /* Appointments as ruled lines, like the statement: number, name, then minutes and fee. */
+  .bk-choices { @apply mt-6 border-t border-ink; }
+  .bk-choice { @apply grid min-h-[72px] w-full grid-cols-[1.75rem_minmax(0,1fr)_auto] items-center gap-3 border-b border-line bg-paper px-2 py-4 text-left transition-colors duration-150 hover:bg-primary-tint sm:px-3; }
+  .bk-choice > :first-child { @apply self-start; }
+  .bk-choice > :nth-child(2) { @apply sm:flex sm:items-baseline sm:justify-between sm:gap-6; }
+  .bk-choice > :nth-child(2) > :last-child { @apply sm:mt-0 sm:shrink-0 sm:text-right sm:text-[15px]; }
+  .bk-radio { @apply flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-control bg-paper; }
+  .bk-radio.is-on { @apply border-focus; }
+  .bk-radio.is-on::after { content: ''; @apply h-3 w-3 rounded-full bg-focus; }
+  .bk-day { @apply flex min-h-[84px] w-[66px] shrink-0 snap-start flex-col items-center justify-center border border-control bg-paper text-center text-ink transition-colors duration-150 hover:border-focus; }
+  .bk-day.is-full { @apply cursor-not-allowed border-dashed border-line bg-transparent text-ink-soft; }
+  .bk-time { @apply min-h-[48px] whitespace-nowrap border border-control bg-paper px-0.5 text-[14px] text-ink transition-colors duration-150 hover:border-focus min-[360px]:px-1 min-[360px]:text-[15px]; }
+  .bk-choice.is-selected, .bk-day.is-selected, .bk-time.is-selected {
+    @apply border-focus bg-primary-tint text-ink;
+    box-shadow: inset 0 0 0 1px rgb(var(--focus));
+  }
+  .bk-choice.is-selected { box-shadow: inset 0 0 0 2px rgb(var(--focus)); }
+  .bk-ok { @apply flex h-12 w-12 items-center justify-center bg-ok-soft text-ok-ink; }
+  .bk-receipt { @apply mt-7 grid grid-cols-1 gap-x-8 gap-y-4 border-y border-ink py-6 sm:grid-cols-2; }
+  .bk-summary { @apply border-t border-ink; }
+  .bk-summary-head { @apply border-b border-line py-3 font-display text-[20px] font-medium text-ink; }
+  .bk-summary dl > div { @apply px-0; }
+  .bk-summary-foot { @apply border-t border-line py-3 text-[14px] text-ink-muted; }
+}
+
+/* Numbers, minutes, prices and times line up. */
+.tnum { font-variant-numeric: tabular-nums; }
